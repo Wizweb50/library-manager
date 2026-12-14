@@ -84,10 +84,10 @@ void searchBook()
 int main()
 {
     int choice;
-
+    
     do
     {
-        cout << "\n========== Library Manager ==========\n";
+        cout << "\n========== Library Manager - Search Edition ==========\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
         cout << "3. Search Book by ID\n";
