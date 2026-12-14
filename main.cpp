@@ -113,6 +113,7 @@ int main()
 
     do
     {
+        cout << "\n========== Library Manager - Circulation Edition ==========\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
         cout << "3. Issue Book\n";
