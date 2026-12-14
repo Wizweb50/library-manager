@@ -29,7 +29,6 @@ void addBook()
     getline(cin, book.author);
 
     book.available = true;
-
     books.push_back(book);
 
     cout << "\nBook added successfully!\n";
@@ -56,42 +55,14 @@ void displayBooks()
     }
 }
 
-void searchBook()
-{
-    int searchId;
-
-    cout << "\nEnter Book ID to search: ";
-    cin >> searchId;
-
-    for (const Book &book : books)
-    {
-        if (book.id == searchId)
-        {
-            cout << "\nBook Found!\n";
-            cout << "Book ID: " << book.id << "\n";
-            cout << "Title: " << book.title << "\n";
-            cout << "Author: " << book.author << "\n";
-            cout << "Availability: "
-                 << (book.available ? "Available" : "Issued")
-                 << "\n";
-            return;
-        }
-    }
-
-    cout << "\nBook not found!\n";
-}
-
-int main()
-{
+int main() {
     int choice;
-    
-    do
-    {
-        cout << "\n========== Library Manager - Search Edition ==========\n";
+
+    do {
+        cout << "\n========== Library Manager ==========\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
-        cout << "3. Search Book by ID\n";
-        cout << "4. Exit\n";
+        cout << "3. Exit\n";
         cout << "Enter your choice: ";
 
         cin >> choice;
@@ -106,18 +77,15 @@ int main()
             displayBooks();
             break;
 
-        case 3:
-            searchBook();
-            break;
+            case 3:
+                cout << "\nExiting Library Manager...\n";
+                break;
 
-        case 4:
-            cout << "\nExiting Library Manager...\n";
-            break;
-        default:
-            cout << "\nInvalid choice! Try again.\n";
+            default:
+                cout << "\nInvalid choice! Try again.\n";
         }
 
-    } while (choice != 4);
+    } while (choice != 3);
 
     return 0;
 }
