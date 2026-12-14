@@ -27,7 +27,6 @@ void addBook() {
     getline(cin, book.author);
 
     book.available = true;
-
     books.push_back(book);
 
     cout << "\nBook added successfully!\n";
@@ -49,6 +48,50 @@ void displayBooks() {
              << (book.available ? "Available" : "Issued");
         cout << "\n-----------------------------------\n";
     }
+}
+
+void issueBook() {
+    int id;
+
+    cout << "\nEnter Book ID to issue: ";
+    cin >> id;
+
+    for (Book& book : books) {
+        if (book.id == id) {
+            if (!book.available) {
+                cout << "\nBook is already issued!\n";
+                return;
+            }
+
+            book.available = false;
+            cout << "\nBook issued successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+void returnBook() {
+    int id;
+
+    cout << "\nEnter Book ID to return: ";
+    cin >> id;
+
+    for (Book& book : books) {
+        if (book.id == id) {
+            if (book.available) {
+                cout << "\nBook is already available!\n";
+                return;
+            }
+
+            book.available = true;
+            cout << "\nBook returned successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
 }
 
 int main() {
